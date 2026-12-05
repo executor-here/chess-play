@@ -1,0 +1,6 @@
+{
+  "name": "ChessPlay — Chess.com Inspired Homepage",
+  "description": "A clean, responsive homepage inspired by Chess.com built with semantic HTML, CSS, and vanilla JavaScript.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChessPlay — Play Chess Online</title>
+    <meta
+      name="description"
+      content="A clean, responsive homepage inspired by Chess.com built with semantic HTML, CSS, and vanilla JavaScript."
+    />
+    <meta property="og:title" content="ChessPlay — Play Chess Online" />
+    <meta
+      property="og:description"
+      content="A clean, responsive homepage inspired by Chess.com built with semantic HTML, CSS, and vanilla JavaScript."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- 1. Navigation Bar -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#hero" class="brand" aria-label="ChessPlay Home">
+          <img
+            src="./images/logo.svg"
+            alt=""
+            width="34"
+            height="34"
+            class="brand-logo"
+            referrerpolicy="no-referrer"
+          />
+          <span class="brand-name">ChessPlay</span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#board-preview" class="nav-link">Play</a></li>
+            <li><a href="#features" class="nav-link">Puzzles</a></li>
+            <li><a href="#features" class="nav-link">Lessons</a></li>
+            <li><a href="#features" class="nav-link">Tournaments</a></li>
+          </ul>
+          <div class="nav-actions-mobile">
+            <button type="button" class="btn btn-secondary" data-action="login">
+              Log In
+            </button>
+            <button type="button" class="btn btn-primary" data-action="signup">
+              Sign Up
+            </button>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-ghost" data-action="login">
+            Log In
+          </button>
+          <button type="button" class="btn btn-primary" data-action="signup">
+            Sign Up
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Hero Section -->
+      <section class="hero" id="hero" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <h1 id="hero-heading" class="hero-title">
+              Play Chess Online on the #1 Site
+            </h1>
+            <p class="hero-tagline">
+              Challenge players around the world, sharpen your tactics with
+              daily puzzles, and learn winning strategies at your own pace.
+            </p>
+            <p class="hero-stats">
+              <span><strong>14,280,000+</strong> Games Today</span>
+              <span class="stat-sep" aria-hidden="true">&middot;</span>
+              <span><strong>150,000+</strong> Playing Now</span>
+            </p>
+            <div class="hero-actions">
+              <button
+                type="button"
+                class="btn btn-primary btn-lg"
+                data-action="play-now"
+              >
+                Play Now
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary btn-lg"
+                data-action="play-bots"
+              >
+                Play Bots
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="./images/hero-chess.jpg"
+              alt="Wooden Staunton chess pieces arranged mid-game on a dark tournament board"
+              class="hero-image"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Chessboard / Game Preview Section -->
+      <section
+        class="board-section"
+        id="board-preview"
+        aria-labelledby="board-heading"
+      >
+        <div class="container board-grid">
+          <div class="board-stage">
+            <div
+              class="chessboard"
+              id="chessboard"
+              role="grid"
+              aria-label="Interactive chess board preview"
+            ></div>
+          </div>
+
+          <div class="board-info">
+            <h2 id="board-heading" class="section-title">
+              Interactive Board Preview
+            </h2>
+            <p class="section-lead">
+              Try a move right on the board. Select any piece and click a target
+              square to explore the opening position, or flip the board to view
+              Black's side.
+            </p>
+
+            <div class="board-status" role="status" aria-live="polite">
+              <p class="status-label">Board Status</p>
+              <p class="status-text" id="boardStatus">
+                White to move — Click any piece to select and move it.
+              </p>
+              <p class="status-meta" id="moveCounter">Moves made: 0</p>
+            </div>
+
+            <div class="board-controls">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                id="flipBoardBtn"
+              >
+                Flip Board
+              </button>
+              <button
+                type="button"
+                class="btn btn-ghost"
+                id="resetBoardBtn"
+              >
+                Reset Board
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Features Section -->
+      <section
+        class="features-section"
+        id="features"
+        aria-labelledby="features-heading"
+      >
+        <div class="container">
+          <div class="section-header">
+            <h2 id="features-heading" class="section-title">
+              Everything You Need to Improve
+            </h2>
+            <p class="section-lead">
+              Four core ways to play, train, and compete from beginner to master.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-media">
+                <img
+                  src="./images/feature-online.jpg"
+                  alt="Players competing across a green and ivory tournament chessboard with a chess clock"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="feature-body">
+                <h3 class="feature-title">Play Online</h3>
+                <p class="feature-desc">
+                  Match instantly with opponents at your rating across Bullet,
+                  Blitz, Rapid, and Daily time controls.
+                </p>
+                <button
+                  type="button"
+                  class="feature-link"
+                  data-feature="Play Online"
+                >
+                  Start a Match &rarr;
+                </button>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-media">
+                <img
+                  src="./images/feature-puzzles.jpg"
+                  alt="White wooden knight checking a dark wooden king on a green and cream board"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="feature-body">
+                <h3 class="feature-title">Puzzles</h3>
+                <p class="feature-desc">
+                  Train pattern recognition with rated tactical puzzles, mate-in-two
+                  drills, and daily challenges.
+                </p>
+                <button
+                  type="button"
+                  class="feature-link"
+                  data-feature="Puzzles"
+                >
+                  Solve Puzzles &rarr;
+                </button>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-media">
+                <img
+                  src="./images/feature-lessons.jpg"
+                  alt="Wooden chessboard beside an open chess notation notebook on a study desk"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="feature-body">
+                <h3 class="feature-title">Lessons</h3>
+                <p class="feature-desc">
+                  Master openings, endgames, and middlegame strategy through
+                  structured, interactive lessons.
+                </p>
+                <button
+                  type="button"
+                  class="feature-link"
+                  data-feature="Lessons"
+                >
+                  Explore Lessons &rarr;
+                </button>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-media">
+                <img
+                  src="./images/feature-tournaments.jpg"
+                  alt="Rows of chessboards and clocks in a tournament hall under spotlights"
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="feature-body">
+                <h3 class="feature-title">Tournaments</h3>
+                <p class="feature-desc">
+                  Join live Arena and Swiss events every hour and climb the
+                  global club leaderboards.
+                </p>
+                <button
+                  type="button"
+                  class="feature-link"
+                  data-feature="Tournaments"
+                >
+                  View Tournaments &rarr;
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Call-to-Action Section -->
+      <section class="cta-section" id="cta" aria-labelledby="cta-heading">
+        <div class="container">
+          <div class="cta-panel">
+            <div class="cta-copy">
+              <h2 id="cta-heading" class="cta-title">
+                Ready to Make Your First Move?
+              </h2>
+              <p class="cta-desc">
+                Create a free account to track your rating, review completed
+                games, and save your puzzle streak.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <button
+                type="button"
+                class="btn btn-primary btn-lg"
+                data-action="signup"
+              >
+                Create Free Account
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary btn-lg"
+                data-action="play-guest"
+              >
+                Play as Guest
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 6. Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#hero" class="brand">
+            <img
+              src="./images/logo.svg"
+              alt=""
+              width="28"
+              height="28"
+              class="brand-logo"
+              referrerpolicy="no-referrer"
+            />
+            <span class="brand-name">ChessPlay</span>
+          </a>
+          <p class="footer-note">
+            A responsive chess homepage inspired by Chess.com for educational
+            use.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer Links">
+          <a href="#board-preview">Play</a>
+          <a href="#features">Puzzles</a>
+          <a href="#features">Lessons</a>
+          <a href="#features">Tournaments</a>
+          <a href="#cta">Create Account</a>
+          <a href="#hero">About</a>
+        </nav>
+
+        <div class="footer-social" aria-label="Social Media">
+          <a
+            href="#footer-x"
+            class="social-link"
+            aria-label="Follow on X"
+            data-social="X"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a
+            href="#footer-youtube"
+            class="social-link"
+            aria-label="Watch on YouTube"
+            data-social="YouTube"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+            </svg>
+          </a>
+          <a
+            href="#footer-instagram"
+            class="social-link"
+            aria-label="Follow on Instagram"
+            data-social="Instagram"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <a
+            href="#footer-github"
+            class="social-link"
+            aria-label="View on GitHub"
+            data-social="GitHub"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>&copy; 2026 ChessPlay. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Interactive Modal Dialog (Play Now / Sign Up / Log In) -->
+    <div
+      class="modal-backdrop"
+      id="modalBackdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <div class="modal-box">
+        <div class="modal-header">
+          <h2 id="modalTitle" class="modal-title">Play Chess</h2>
+          <button
+            type="button"
+            class="modal-close"
+            id="modalClose"
+            aria-label="Close dialog"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Accessible Toast Alert Message -->
+    <div
+      class="toast"
+      id="toast"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+
+    <script type="module" src="./js/script.js"></script>
+  </body>
+</html>
